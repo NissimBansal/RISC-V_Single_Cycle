@@ -90,9 +90,9 @@ Instructions have a particular format consisting of various fields (some fields 
 1. Compiling the core into VVP file in Icarus Verilog - 
 > iverilog -o .\top_module.vvp .\top_module.v .\ALU.v .\ASelMux.v .\brnch_comp.v .\BSelMux.v .\cntrl_unit.v .\d_mem.v .\i_mem.v .\imm_gen.v .\prog_cntr.v .\reg_file.v .\WBSelMux.v
 2. Making a VCD File in Icarus Verilog - 
-> iverilog -o .\top_module.vcd .\top_module.v .\ALU.v .\ASelMux.v .\brnch_comp.v .\BSelMux.v .\cntrl_unit.v .\d_mem.v .\i_mem.v .\imm_gen.v .\prog_cntr.v .\reg_file.v .\WBSelMux.v .\top_tb.v
+> iverilog -o .\top.vcd .\top_module.v .\ALU.v .\ASelMux.v .\brnch_comp.v .\BSelMux.v .\cntrl_unit.v .\d_mem.v .\i_mem.v .\imm_gen.v .\prog_cntr.v .\reg_file.v .\WBSelMux.v .\top_tb.v
 3. Running the VCD File - 
-> vvp .\top_module.vcd
+> vvp .\top.vcd
 
 then to view waveforms - 
 > gtkwave 

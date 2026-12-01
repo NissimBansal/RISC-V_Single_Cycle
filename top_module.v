@@ -1,5 +1,7 @@
 module top_module (input MASTER_RESET, clk);
 
+
+
 ALU u0 (.OperandA(OperandA), .OperandB(OperandB), .ALUSel(ALUSel), .ALU_output(ALU_output));
 
 ASel_Mux u1 (.DataA(DataA), instr_addr(instr_addr), .ASel(ASel), .OperandA(OperandA));

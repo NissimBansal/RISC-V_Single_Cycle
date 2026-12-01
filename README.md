@@ -85,7 +85,6 @@ Instructions have a particular format consisting of various fields (some fields 
 
 - *BrUn* :- if its unsigned comparsion between operands in a branch instruction, then it is set to 1, otherwise 0.
 
-
 ## Helpful commands
 1. Compiling the core into VVP file in Icarus Verilog - 
 > iverilog -o .\top_module.vvp .\top_module.v .\ALU.v .\ASelMux.v .\brnch_comp.v .\BSelMux.v .\cntrl_unit.v .\d_mem.v .\i_mem.v .\imm_gen.v .\prog_cntr.v .\reg_file.v .\WBSelMux.v

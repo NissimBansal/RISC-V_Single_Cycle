@@ -10,7 +10,7 @@ reg [29:0] word_addr;
 
 always @ (*) begin
     if (MASTER_RESET) begin 
-    Data_mem[2] = 32'hDEAD_BEEF;
+    Data_mem[2] = 32'hDEAD_BEEF; // uses little endian
     Data_mem[5] = 32'h0000_0000;
     Data_mem[6] = 32'hFFFF_FFFF;
     Data_mem[8] = 32'hCAFE_CAFE;

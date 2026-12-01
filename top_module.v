@@ -10,7 +10,7 @@ BSel_Mux u3 (.DataB(DataB), .immediate(immediate), .BSel(BSel), .OperandB(Operan
 
 cntrl_unit u4 (.BrLT(BrLT), .BrEq(BrEq), .instr(instr), .ASel(ASel), .BSel(BSel), .MemRW(MemRW), .RegWEn(RegWEn), .BrUn(BrUn), .WBSel(WBSel), .RWCntrl(RWCntrl), .PCSel(PCSel), .ALUSel(ALUSel));
 
-d_mem #(.DMEM_SIZE(32)) u5 (.addr_dmem(), .DataB(), .clk(clk), .MemRW(), .MASTER_RESET(MASTER_RESET), .RWCntrl(), .DataRead());
+d_mem #(.DMEM_SIZE(32)) u5 (.addr_dmem(addr_dmem), .DataB(DataB), .clk(clk), .MemRW(MemRW), .MASTER_RESET(MASTER_RESET), .RWCntrl(RWCntrl), .DataRead(DataRead));
 
 i_mem #(.IMEM_SIZE(16)) u6 (.MASTER_RESET(MASTER_RESET), .instr_addr(instr_addr), .instr(instr));
 

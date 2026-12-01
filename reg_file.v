@@ -1,6 +1,5 @@
-module reg_file (input [31:0] instr,
+module reg_file (input [31:0] instr, DataD,
                  input clk, RegWEn, MASTER_RESET,
-                 input [31:0] DataD,
                  output [31:0] DataA, DataB)
 ;
 

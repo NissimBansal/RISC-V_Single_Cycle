@@ -15,8 +15,13 @@ initial begin
     #3; 
     MASTER_RESET = 1'b0;
 
-    #150;
+    #250;
     $finish;
+end
+
+initial begin
+    $dumpfile ("top.vcd");
+    $dumpvars (0,top_tb);
 end
 
 endmodule

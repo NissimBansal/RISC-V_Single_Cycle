@@ -84,3 +84,14 @@ Instructions have a particular format consisting of various fields (some fields 
 - *BrEq* :- Outputs 1 (from branch comparator) if operand A is equal to operand B.
 
 - *BrUn* :- if its unsigned comparsion between operands in a branch instruction, then it is set to 1, otherwise 0.
+
+
+## Helpful commands
+1. Compiling the core into VVP file in Icarus Verilog - 
+> iverilog -o .\top_module.vvp .\top_module.v .\ALU.v .\ASelMux.v .\brnch_comp.v .\BSelMux.v .\cntrl_unit.v .\d_mem.v .\i_mem.v .\imm_gen.v .\prog_cntr.v .\reg_file.v .\WBSelMux.v
+2. Making a VCD File in Icarus Verilog - 
+> iverilog -o .\top_module.vcd .\top_module.v .\ALU.v .\ASelMux.v .\brnch_comp.v .\BSelMux.v .\cntrl_unit.v .\d_mem.v .\i_mem.v .\imm_gen.v .\prog_cntr.v .\reg_file.v .\WBSelMux.v .\top_tb.v
+3. Running the VCD File - 
+> vvp .\top_module.vcd
+then to view waveforms - 
+> gtkwave 

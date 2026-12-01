@@ -1,10 +1,14 @@
 module top_module (input MASTER_RESET, clk);
 
-
+wire [31:0] OperandA, OperandB, ALU_output, DataA, DataB, instr_addr, DataD, immediate, instr, addr_dmem, DataRead, instr_addr_ALU;
+wire [3:0] ALUSel;
+wire [1:0] WBSel;
+wire [2:0] RWCntrl;
+wire ASel, BSel, BrUn, BrEq, BrLT, MemRW, RegWEn, PCSel;
 
 ALU u0 (.OperandA(OperandA), .OperandB(OperandB), .ALUSel(ALUSel), .ALU_output(ALU_output));
 
-ASel_Mux u1 (.DataA(DataA), instr_addr(instr_addr), .ASel(ASel), .OperandA(OperandA));
+ASel_Mux u1 (.DataA(DataA), .instr_addr(instr_addr), .ASel(ASel), .OperandA(OperandA));
 
 brnch_comp u2 (.DataA(DataA), .DataB(DataB), .BrUn(BrUn), .BrEq(BrEq), .BrLT(BrLT));
 
@@ -22,6 +26,6 @@ prog_cntr u8 (.instr_addr_ALU(instr_addr_ALU), .clk(clk), .MASTER_RESET(MASTER_R
 
 reg_file u9 (.instr(instr), .clk(clk), .RegWEn(RegWEn), .MASTER_RESET(MASTER_RESET), .DataD(DataD), .DataA(DataA), .DataB(DataB));
 
-WBSelMux u10 (.ALU_output(ALU_output), DataRead(DataRead), instr_addr(instr_addr), .WBSel(WBSel), .DataD(DataD));
+WBSelMux u10 (.ALU_output(ALU_output), .DataRead(DataRead), .instr_addr(instr_addr), .WBSel(WBSel), .DataD(DataD));
 
 endmodule

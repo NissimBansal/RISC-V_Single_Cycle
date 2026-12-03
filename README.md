@@ -55,11 +55,9 @@ Instructions have a particular format consisting of various fields (some fields 
 5. **Immediate** :- This field is used to define any constant values that appear in assembly code instead of pointing to a register that's got that value.
 
 ## Included files
-**Modules** - All the .v files used
-
-**Testbenches** - Testbenches for individual modules
-
-**RISC-V_Single_Cycle reference.png**
+**Modules** - All the .v files used  
+**Testbenches** - Testbenches for individual modules  
+**RISC-V_Single_Cycle_reference.png**
 
 ## Successfully Simulated instructions
 1. add x5, x6, x7 : R-Type
@@ -75,12 +73,12 @@ Instructions have a particular format consisting of various fields (some fields 
 11. addi x18, x12, 44F : Arithmetic I-Type
 
 ## Helpful commands
-1. Compiling the core into VVP file in Icarus Verilog(make sure to have all files in one folder) - 
+1. Compiling the core into VVP file using Icarus Verilog(make sure to have all files in one folder) - 
 > iverilog -o .\top_module.vvp .\top_module.v .\ALU.v .\ASelMux.v .\brnch_comp.v .\BSelMux.v .\cntrl_unit.v .\d_mem.v .\i_mem.v .\imm_gen.v .\prog_cntr.v .\reg_file.v .\WBSelMux.v
-2. Making a VCD File in Icarus Verilog - 
+2. Making a VCD File using Icarus Verilog - 
 > iverilog -o .\top.vcd .\top_module.v .\ALU.v .\ASelMux.v .\brnch_comp.v .\BSelMux.v .\cntrl_unit.v .\d_mem.v .\i_mem.v .\imm_gen.v .\prog_cntr.v .\reg_file.v .\WBSelMux.v .\top_tb.v
 3. Running the VCD File - 
 > vvp .\top.vcd
 
-then to view waveforms - 
+then to view waveforms using GTKWave - 
 > gtkwave 

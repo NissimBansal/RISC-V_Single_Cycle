@@ -33,7 +33,7 @@ and basic digital components like MUXes, decoders... All of these individual par
 
 ## Reference schematic and resource used
 ![RISC-V_Single_Cycle](RISC-V_Single_Cycle_reference.png)
-*Photo taken from CS 61C Departmental Channel by UC Berkeley @youtube.com/@berkeley-cs61c*
+(*Photo taken from CS 61C Departmental Channel by UC Berkeley @youtube.com/@berkeley-cs61c*)
 
 ## Different fields in RISC V ISA
 Instructions have a particular format consisting of various fields (some fields might be particular to some instructions) that tell various features of it like what operation to form, on what, where to store, etc. These are-
@@ -56,7 +56,7 @@ Instructions have a particular format consisting of various fields (some fields 
 
 ## Included files
 **Modules** - All the .v files used
-**Testbenches** - Testbenches for each individual module
+**Testbenches** - Testbenches for individual modules
 **top_module.v** and **top_tb.v**
 **RISC-V_Single_Cycle reference.png**
 

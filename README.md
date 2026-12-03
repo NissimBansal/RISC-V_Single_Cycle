@@ -56,8 +56,11 @@ Instructions have a particular format consisting of various fields (some fields 
 
 ## Included files
 **Modules** - All the .v files used
+
 **Testbenches** - Testbenches for individual modules
+
 **top_module.v** and **top_tb.v**
+
 **RISC-V_Single_Cycle reference.png**
 
 ## Successfully Simulated instructions

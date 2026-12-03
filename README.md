@@ -1,5 +1,5 @@
 ## How does the single cycle RISC V processor work IRL?
-The procesor consists of various modules integrated together to carry out different operations which are defined by a 32-bit binary instruction. These instructions are described by the RV32I Instructuction Set Architecture with different parts of those 32-bits pertaining to different things. Even though these are different stages, in the single cycle processor, all of them happen at once, hence this is more of a combinational circuit.
+The procesor consists of various modules integrated together to carry out different operations which are defined by a 32-bit binary instruction. These instructions are described by the RV32I Instruction Set Architecture with different parts of those 32-bits pertaining to different things. Even though these are different stages, in the single cycle processor, all of them happen at once, hence this is more of a combinational circuit.
 
 The whole data-path is divided into 5 stages namely-
 1. **Instruction Fetch (IF)** :- Process of getting the next instruction from the instruction memory. This stage might also update the program counter if the next value of program counter is the next instruction in instruction memory.
@@ -8,28 +8,32 @@ The whole data-path is divided into 5 stages namely-
 
 3. **Execute (EX)** :- This stage involves the ALU calculating anything that it has been sent from register file, immediate generator or control signals.
 
-4. **Memory Access (MEM)** :- This stage comes in play when we need to STORE or LOAD something from the data memory. This is also often the longest stage in the whole single-cycle architecture.
+4. **Memory Access (MEM)** :- This stage comes in play when we need to STORE or LOAD something from the data memory. This is also often the longest stage in a real life scenario.
 
 5. **Write-Back (WB)** :- Writing back to the register files the values from ALU / data memory. In a single cycle processor, this happens on the clock edge of the next instruction or the IF stage of the netx instruction.
 
 ## Modules / Functional Units of the single cycle RISC V processor
-- *Program Counter*:- The module which counts which instruction will be sent next for decoding. Its output is an address which can either be the last instruction's address + 4 bytes (next instruction in the instruction memory) or it can be described by a branch instruction to go to a particular address.
+- *Program Counter*:- The module which counts which instruction will be sent next for decoding. Its output is an address which can either be the last instruction's address + 4 bytes (next instruction in the instruction memory) or it can be described by a branch / jump instruction to go to a particular address.
 
 - *Control Logic* :- This module sends control bits to the MUXes, ALU, data memory, register file and more. It's basically the brain of our processor.
 
-- *Instruction memory* :- The place in the memory where the 32-bit instructions are stored sequentially wordwise. Also it shares the same memory space as data memory space but we consider it different spaces for convenience purposes.
+- *Instruction memory* :- The place in the memory where the 32-bit instructions are stored sequentially wordwise. Also it shares the same memory space as data memory space but we consider it in different spaces in this project for convenience purposes.
 
-- *Register file* :- A set of 32 registers each of width 32-bits that stores variable values, immediates, address of other registers, etc. 
+- *Register file* :- A set of 32 registers each of width 32-bits that stores variable values, immediates, address of memories, etc.
 
-- *Immediate Generator* :- This module is used to create 32-bit immediates from instructions. Different instructions will cause different types and lengths of immediates to be made.
+- *Immediate Generator* :- This module is used to create 32-bit immediates from instructions. Different instructions will cause different types of immediates to be made.
 
-- *Branch Comparator* :- In BRANCH instruction types, this is used to compare 2 values. It is also the only module that can send control bits aside from the instruction obviously.
+- *Branch Comparator* :- In BRANCH instruction types, this is used to compare 2 values. It is also the only module that can send control bits aside from the instruction.
 
-- *ALU* :- The Arithmetic Logic Unit is the main working head of the processor. It can perform mathematical operations like addition (of registers, intermediates, addresses), subtraction, multiplication, shift operations.
+- *ALU* :- The Arithmetic Logic Unit is the main working head of the processor. It can perform mathematical operations like addition (of register values, intermediates, addresses), subtraction, multiplication, shift operations, etc.
 
-- *Data memory* :- The component of a computer used to store all kinds of data. It is divided into further sub-parts and going into all of that is another whole chapter.
+- *Data memory* :- The component of a computer used to store all kinds of data. This is different from the processor but is still simulated here.
 
 and basic digital components like MUXes, decoders... All of these individual parts together (except the control logic) make up the data-path.
+
+## Reference schematic and resource used
+![RISC-V_Single_Cycle](RISC-V_Single_Cycle reference.png)
+*Photo taken from CS 61C Departmental Channel by UC Berkeley @youtube.com/@berkeley-cs61c*
 
 ## Different fields in RISC V ISA
 Instructions have a particular format consisting of various fields (some fields might be particular to some instructions) that tell various features of it like what operation to form, on what, where to store, etc. These are-
@@ -50,40 +54,24 @@ Instructions have a particular format consisting of various fields (some fields 
 
 5. **Immediate** :- This field is used to define any constant values that appear in assembly code instead of pointing to a register that's got that value.
 
-## Information related to my specific copy of RV32I 
-- *PCSel* :- If = 0 => next instruction instruction memory; if 1 i.e. the one from ALU (because of jump / branch instruction).
+## Included files
+**Modules** - All the .v files used
+**Testbenches** - Testbenches for each individual module
+**top_module.v** and **top_tb.v**
+**RISC-V_Single_Cycle reference.png**
 
-- *ALUSel* :- 
-  - 4'b0000 : add
-  - 4'b1000 : subtract
-  - 4'b0001 : shift left logical
-  - 4'b0010 : set less than
-  - 4'b0011 : set less than unsigned
-  - 4'b0100 : xor
-  - 4'b0101 : shift right logical
-  - 4'b1101 : shift right arithmetic
-  - 4'b0110 : or
-  - 4'b0111 : and
-  - 4'b1111 : OperandB (for LUI)
-  - otherwise : 32'b0; 
-
-- *RegWEn* :- If enabled, then only data will be written to that address in register file.
-
-- *BSel* :- When second operand for ALU is from immediate generator, then it is 1 otherwise 0 if from register file.
-
-- *MemRW* :- If 0 => Load operation otherwise Store.
-
-- *WBSel* :- Outputs current instruction + 4 if 2; ALU_output if 1 & if 0 => Data read from data memory.
-
-- *RWCntrl* :- Selects exactly how many bytes have to be updated in / from the data memory.
-
-- *ASel* :- Selects current instruction to go into ALU if B/J-type instruction, otherwise the data from first register from register file.
-
-- *BrLT* :- Outputs 1 (from branch comparator) if operand A is less than operand B (both signed / unsigned comparison).
-
-- *BrEq* :- Outputs 1 (from branch comparator) if operand A is equal to operand B.
-
-- *BrUn* :- if its unsigned comparsion between operands in a branch instruction, then it is set to 1, otherwise 0.
+## Successfully Simulated instructions
+1. add x5, x6, x7 : R-Type
+2. xor x8, x9, x10 : R-Type
+3. addi x11, x12, -5 : Arithmetic I-Type
+4. sw x11, 8(x14) : S-Type
+5. lw x13, 8(x14) : Load I-Type
+6. bne x11, x13, Label1 (Label1 = PC + 0x10) : B-Type
+7. lui x15, 0x4AC4F : LUI U-Type
+8. auipc x11, 0x980CC : AUIPC U-Type
+9. jal x16, Label2 (Label2 = PC + 0x00004) : J-Type
+10. jalr x17, x0, 0x28 : JALR I-Type
+11. addi x18, x12, 44F : Arithmetic I-Type
 
 ## Helpful commands
 1. Compiling the core into VVP file in Icarus Verilog - 

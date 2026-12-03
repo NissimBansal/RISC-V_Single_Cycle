@@ -18,7 +18,7 @@ always @ (*) begin
     register[10] = 32'hae909476;
     register[14] = 32'h00000000;
     register[12] = 32'h301cdb98;
-    register[19] = 32'hbef47680;
+    register[25] = 32'hbef47680;
     register[29] = 32'h0087cbaa;
     register[28] = 32'h11122090;
     register[27] = 32'h87ddeef1;

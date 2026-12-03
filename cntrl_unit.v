@@ -7,7 +7,9 @@ module cntrl_unit ( input BrLT, BrEq,
                     output reg [3:0] ALUSel)
 ;
 
-wire [6:0] opcode = instr[6:0];
+reg [6:0] opcode;
+
+always @ (*) opcode = instr[6:0];
 
 assign ASel = (opcode == 7'b1100011) || (opcode == 7'b1101111) || (opcode == 7'b0010111); // if B/U(AUIPC)/J-Type, ASel = 1; 0 otherwise
 assign BSel = !(opcode == 7'b0110011); // if R-Type, BSel = 0; 1 if I/S/B/U/J-Type
@@ -17,7 +19,7 @@ assign MemRW = (opcode == 7'b0100011); // if S-Type, MemRW = 1; 0 otherwise
 assign WBSel = ((opcode == 7'b1100111) || (opcode == 7'b1101111)) ? 2'b10 : !(opcode == 7'b0000011) ? 2'b01 : 2'b00; // If I-Type(JALR)/J-Type, WBSel = 2; if I-Type Load, WBSel = 0; 1 otherwise
 assign RegWEn = !((opcode == 7'b0100011) || (opcode == 7'b1100011)); // if S/B-Type, RegWEn = 0; 1 otherwise
 
-always @ (instr) begin
+always @ (*) begin
     case (opcode)
         7'b0110011 : ALUSel = {instr[30],instr[14:12]}; // R-Type
         7'b0010011 : if (instr[14:12] == 3'b101) // I-Type Arithmetic
@@ -34,7 +36,7 @@ always @ (instr) begin
     endcase
 end
 
-always @ (instr) begin
+always @ (*) begin
     case (opcode)
     7'b1100011 : case (instr[14:12]) // B-Type
                     3'b000 : PCSel = BrEq; // beq

@@ -32,7 +32,7 @@ The whole data-path is divided into 5 stages namely-
 and basic digital components like MUXes, decoders... All of these individual parts together (except the control logic) make up the data-path.
 
 ## Reference schematic and resource used
-![RISC-V_Single_Cycle](RISC-V_Single_Cycle reference.png)
+![RISC-V_Single_Cycle](RISC-V_Single_Cycle_reference.png)
 *Photo taken from CS 61C Departmental Channel by UC Berkeley @youtube.com/@berkeley-cs61c*
 
 ## Different fields in RISC V ISA
@@ -74,7 +74,7 @@ Instructions have a particular format consisting of various fields (some fields 
 11. addi x18, x12, 44F : Arithmetic I-Type
 
 ## Helpful commands
-1. Compiling the core into VVP file in Icarus Verilog - 
+1. Compiling the core into VVP file in Icarus Verilog(make sure to have all files in one folder) - 
 > iverilog -o .\top_module.vvp .\top_module.v .\ALU.v .\ASelMux.v .\brnch_comp.v .\BSelMux.v .\cntrl_unit.v .\d_mem.v .\i_mem.v .\imm_gen.v .\prog_cntr.v .\reg_file.v .\WBSelMux.v
 2. Making a VCD File in Icarus Verilog - 
 > iverilog -o .\top.vcd .\top_module.v .\ALU.v .\ASelMux.v .\brnch_comp.v .\BSelMux.v .\cntrl_unit.v .\d_mem.v .\i_mem.v .\imm_gen.v .\prog_cntr.v .\reg_file.v .\WBSelMux.v .\top_tb.v
